@@ -1,0 +1,8 @@
+DeepShield AI project notes
+
+1. This project is an academic prototype.
+2. First model use requires an internet connection and downloads a pretrained model.
+3. Image predictions use the Hugging Face model listed in README.md.
+4. Video results are produced by sampling up to 12 frames. Audio and temporal consistency are not analyzed.
+5. Do not claim guaranteed accuracy or forensic certainty.
+6. Do not upload private test images/videos to GitHub.

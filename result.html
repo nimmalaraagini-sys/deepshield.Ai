@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result | DeepShield AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">DS</span> DeepShield AI</a>
+        <span class="top-tag">ANALYSIS REPORT</span>
+    </header>
+
+    <main class="container result-container">
+        <p class="eyebrow">ANALYSIS COMPLETE</p>
+        <h1 class="result-title">Your media <span>screening result</span></h1>
+        <p class="subtitle result-file">{{ media_type }} · {{ original_name }}</p>
+
+        <section class="result-card">
+            <div class="result-status {{ result.label|lower }}">
+                <span class="status-dot"></span>
+                <span>{{ result.label|upper }} ESTIMATE</span>
+            </div>
+            <div class="score">{{ "%.1f"|format(result.confidence) }}<small>%</small></div>
+            <p class="score-caption">Model confidence for the predicted class</p>
+
+            <div class="probability-block">
+                <div class="probability-row">
+                    <span>Real probability</span><strong>{{ result.real_probability }}%</strong>
+                </div>
+                <div class="progress"><span class="real-bar" style="width: {{ result.real_probability }}%"></span></div>
+                <div class="probability-row">
+                    <span>Fake probability</span><strong>{{ result.fake_probability }}%</strong>
+                </div>
+                <div class="progress"><span class="fake-bar" style="width: {{ result.fake_probability }}%"></span></div>
+            </div>
+
+            <div class="result-meta">
+                <div><span>Media type</span><strong>{{ media_type }}</strong></div>
+                <div><span>Frames analyzed</span><strong>{{ result.frames_analyzed }}</strong></div>
+                {% if result.video_fps is defined %}
+                <div><span>Video FPS</span><strong>{{ result.video_fps }}</strong></div>
+                {% endif %}
+            </div>
+        </section>
+
+        <aside class="disclaimer">
+            <strong>Read this carefully:</strong> {{ result.note }}
+            This result is a model estimate, not a forensic conclusion. Verify important media
+            using trusted sources and human review.
+        </aside>
+
+        <a class="primary-button back-button" href="{{ url_for('index') }}">← Analyze another file</a>
+    </main>
+
+    <footer>DeepShield AI · Academic project prototype</footer>
+</body>
+</html>
